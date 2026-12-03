@@ -1,0 +1,7 @@
+{
+  "name": "BrigadePartyStats",
+  "version_number": "1.0.3",
+  "website_url": "",
+  "description": "Compare your party's live character stats in the in-run player stats panel.",
+  "dependencies": ["BepInEx-BepInExPack_IL2CPP-6.0.788"]
+}
