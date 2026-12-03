@@ -7,7 +7,7 @@ using Object = UnityEngine.Object;
 
 namespace BrigadePartyStats;
 
-[BepInPlugin(Id, "Brigade Party Stats", "1.0.3")]
+[BepInPlugin(Id, "Brigade Party Stats", "1.0.4")]
 public sealed class Plugin : BasePlugin
 {
     private const string Id = "slikfoul.BrigadePartyStats";

@@ -22,16 +22,23 @@ internal sealed class PartyColumns
     private const float TeammateBrightness = 0.66f;
     private readonly RectTransform background;
     private readonly Vector2 stockBackgroundSize;
+    private readonly RectTransform nextPrompt;
+    private readonly Vector2 stockNextPromptPosition;
     private readonly PlayerStatEntry[] rows;
     private readonly TMP_Text template;
     private readonly List<Column> columns = new();
 
     internal PartyColumns(StatPanel_Player panel)
     {
-        background = panel.transform.parent.Find("Background")?.TryCast<RectTransform>();
+        var root = panel.transform.parent;
+        background = root.Find("Background")?.TryCast<RectTransform>();
         if (background == null)
             throw new InvalidOperationException("The game stats background is missing.");
         stockBackgroundSize = background.sizeDelta;
+        nextPrompt = root.GetComponent<StatPanelsNavigator>()?.nextPrompt?.transform.TryCast<RectTransform>();
+        if (nextPrompt != null)
+            stockNextPromptPosition = nextPrompt.anchoredPosition;
+
         rows = panel.entries.Where(row => row != null && row.valueText != null).ToArray();
         template = rows[0].valueText;
     }
@@ -44,7 +51,7 @@ internal sealed class PartyColumns
         while (columns.Count < roster.Count)
             columns.Add(CreateColumn(columns.Count, step));
 
-        background.sizeDelta = stockBackgroundSize + new Vector2(step * (roster.Count - 1), 0);
+        Resize(step * (roster.Count - 1));
         for (int i = 0; i < columns.Count; i++)
         {
             var column = columns[i];
@@ -63,10 +70,18 @@ internal sealed class PartyColumns
 
     internal void Hide()
     {
-        if (background != null)
-            background.sizeDelta = stockBackgroundSize;
+        Resize(0);
         foreach (var column in columns)
             column.SetActive(false);
+    }
+
+    private void Resize(float extraWidth)
+    {
+        var offset = new Vector2(extraWidth, 0);
+        if (background != null)
+            background.sizeDelta = stockBackgroundSize + offset;
+        if (nextPrompt != null)
+            nextPrompt.anchoredPosition = stockNextPromptPosition + offset;
     }
 
     private Column CreateColumn(int index, float step)
