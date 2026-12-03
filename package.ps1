@@ -2,6 +2,9 @@ $ErrorActionPreference = 'Stop'
 $dll = Join-Path $PSScriptRoot 'bin\Release\net6.0\BrigadePartyStats.dll'
 $manifestPath = Join-Path $PSScriptRoot 'packaging\manifest.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+if ([string]::IsNullOrWhiteSpace($manifest.website_url)) {
+    throw 'Set website_url in the package manifest before building the ZIP.'
+}
 $version = $manifest.version_number
 if ([Diagnostics.FileVersionInfo]::GetVersionInfo($dll).FileVersion -ne "$version.0") {
     throw 'DLL version does not match the package manifest.'
