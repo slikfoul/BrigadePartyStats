@@ -1,6 +1,6 @@
 # Brigade Party Stats
 
-Open the normal **Your Stats** screen during a co-op run to compare character stats across your party. Your column comes first, followed by the other players. Each row uses the game's stat labels, icons, and value formatting.
+Open the normal **Your Stats** screen during a co-op run to compare character stats across your party. Your column comes first, followed by the other players. Each row uses the game's stat labels and icons. Values are rounded to whole numbers for display.
 
 ![Your Stats with three teammates and the RB prompt in the top-right corner](docs/party-stats-en.png)
 

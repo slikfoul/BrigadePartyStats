@@ -7,7 +7,7 @@ using Object = UnityEngine.Object;
 
 namespace BrigadePartyStats;
 
-[BepInPlugin(Id, "Brigade Party Stats", "1.0.4")]
+[BepInPlugin(Id, "Brigade Party Stats", "1.0.5")]
 public sealed class Plugin : BasePlugin
 {
     private const string Id = "slikfoul.BrigadePartyStats";
@@ -38,6 +38,14 @@ public sealed class Plugin : BasePlugin
     private static void RemoveLuck(GameplayPlayerIdentity __instance)
     {
         luckSync.OnDespawn(__instance);
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(PlayerStatEntry), nameof(PlayerStatEntry.Set), typeof(StatType), typeof(string), typeof(Sprite))]
+    private static void RoundLocalStat(PlayerStatEntry __instance)
+    {
+        var text = __instance.valueText;
+        if (text != null)
+            PartyColumns.SetValue(text, text.text);
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(StatPanelShower), nameof(StatPanelShower.Update))]
